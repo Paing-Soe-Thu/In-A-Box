@@ -1,0 +1,652 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   DESIGN SYSTEM VARIABLES (Premium Culinary Dark Theme)
+   ========================================================================== */
+:root {
+    --bg-primary-grad: linear-gradient(135deg, #090a0f 0%, #12141c 100%);
+    --bg-primary: #0a0b10;
+    --bg-secondary: #161824;
+    --bg-card: rgba(22, 24, 36, 0.95);
+    --bg-glass: rgba(18, 20, 28, 0.8);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-glass-hover: rgba(255, 95, 56, 0.3);
+    
+    --color-primary: #ff5f38; /* Warm Coral-Orange */
+    --color-primary-grad: linear-gradient(135deg, #ff5f38 0%, #ff8a35 100%);
+    --color-secondary: #ffb800; /* Honey Gold */
+    --color-secondary-grad: linear-gradient(135deg, #ff9f00 0%, #ffcc00 100%);
+    
+    --text-primary: #f8f9fa;
+    --text-secondary: #cbd5e1;
+    --text-muted: #64748b;
+    
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 20px rgba(255, 95, 56, 0.25);
+    --shadow-glow-intense: 0 0 30px rgba(255, 95, 56, 0.45);
+    
+    --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   GLOBAL RESET & BASE STYLES
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-primary) !important;
+    background-image: var(--bg-primary-grad) !important;
+    color: var(--text-secondary) !important;
+    font-family: var(--font-main) !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: #252836;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+}
+
+/* Container spacings */
+.container, .container-fluid {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-main) !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.02em !important;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2.8rem !important;
+    text-align: center;
+    background: linear-gradient(135deg, #ffffff 30%, #ffcbd1 60%, var(--color-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 2rem !important;
+}
+
+h3 {
+    font-size: 1.75rem !important;
+}
+
+p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+b, strong {
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   STICKY GLASS NAV BAR OVERRIDES (Bootstrap 4 & 5 Compatible)
+   ========================================================================== */
+.navbar {
+    background: var(--bg-glass) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--border-glass) !important;
+    padding: 18px 4% !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1030 !important;
+    transition: var(--transition-smooth);
+}
+
+.navbar-brand {
+    font-family: var(--font-main) !important;
+    font-weight: 800 !important;
+    font-size: 1.6rem !important;
+    background: linear-gradient(135deg, #ffffff 20%, var(--color-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+    transition: var(--transition-smooth);
+}
+
+.navbar-brand:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+
+.navbar-toggler {
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 8px !important;
+    padding: 6px 10px !important;
+    transition: var(--transition-smooth);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(255, 95, 56, 0.25) !important;
+}
+
+.nav-link {
+    font-family: var(--font-main) !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    transition: var(--transition-smooth) !important;
+    padding: 8px 18px !important;
+    border-radius: 30px;
+    margin: 0 2px;
+}
+
+.nav-link:hover {
+    color: var(--color-primary) !important;
+    background: rgba(255, 95, 56, 0.06);
+}
+
+.navbar-nav .dropdown-menu {
+    background-color: var(--bg-secondary) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--shadow-soft) !important;
+    padding: 10px 0 !important;
+    margin-top: 10px !important;
+}
+
+.dropdown-item {
+    color: var(--text-secondary) !important;
+    font-family: var(--font-main) !important;
+    font-weight: 500 !important;
+    transition: var(--transition-smooth) !important;
+    padding: 10px 24px !important;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255, 95, 56, 0.1) !important;
+    color: var(--color-primary) !important;
+    padding-left: 28px !important;
+}
+
+.dropdown-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Sign Up & Sign In Buttons in Navbar */
+#Sin {
+    background-color: transparent !important;
+    margin-left: 10px !important;
+}
+
+#Sin .nav-item {
+    display: inline-block;
+}
+
+#Sin .nav-link {
+    background: linear-gradient(135deg, rgba(255, 95, 56, 0.1), rgba(255, 184, 0, 0.1)) !important;
+    border: 1px solid rgba(255, 95, 56, 0.25) !important;
+    border-radius: 30px !important;
+    color: var(--text-primary) !important;
+    margin: 0 5px !important;
+    padding: 8px 20px !important;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#Sin .nav-link:hover {
+    background: var(--color-primary-grad) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: var(--shadow-glow) !important;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   CAROUSELAESTHETICS OVERRIDES
+   ========================================================================== */
+.carousel {
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-soft) !important;
+    border: 1px solid var(--border-glass) !important;
+    background-color: #000;
+}
+
+.carousel-inner img {
+    width: 100%;
+    max-height: 580px !important;
+    object-fit: cover !important;
+    filter: brightness(0.85) contrast(1.05);
+    transition: transform 10s ease;
+}
+
+.carousel:hover .carousel-inner img {
+    transform: scale(1.03);
+}
+
+.carousel-caption {
+    background: linear-gradient(to top, rgba(10, 11, 16, 0.95) 0%, rgba(10, 11, 16, 0.6) 50%, rgba(10, 11, 16, 0) 100%) !important;
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    padding: 50px 30px 35px 30px !important;
+    text-align: center !important;
+}
+
+.carousel-caption h5 {
+    font-size: 2.2rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 0 !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(135deg, #ffffff 40%, #ffb800 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.carousel-indicators [data-bs-target],
+.carousel-indicators li {
+    background-color: var(--color-primary) !important;
+    border-radius: 50%;
+    width: 12px !important;
+    height: 12px !important;
+    margin: 0 6px !important;
+    opacity: 0.5;
+    transition: var(--transition-smooth);
+}
+
+.carousel-indicators .active {
+    opacity: 1 !important;
+    transform: scale(1.2);
+    width: 28px !important;
+    border-radius: 6px !important;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    padding: 24px !important;
+    border-radius: 50% !important;
+    border: 1px solid var(--border-glass) !important;
+    background-size: 50% !important;
+    transition: var(--transition-smooth);
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+    background-color: var(--color-primary) !important;
+    box-shadow: var(--shadow-glow);
+}
+
+/* ==========================================================================
+   CARDS OVERRIDES (Ditching default grey backgrounds for modern glass design)
+   ========================================================================== */
+.card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-soft) !important;
+    transition: var(--transition-bounce) !important;
+    margin-bottom: 2rem;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.01) !important;
+    border-color: var(--border-glass-hover) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), var(--shadow-glow) !important;
+}
+
+.card img {
+    height: 240px; /* Default height if no inline style */
+    border-bottom: 1px solid var(--border-glass) !important;
+    transition: var(--transition-smooth) !important;
+    object-fit: cover !important;
+    width: 100%;
+}
+
+.card:hover img {
+    filter: brightness(1.05);
+}
+
+/* Dynamically overriding card-body inline styles like background-color: gray */
+.card-body[style*="background-color: gray"], 
+.card-body[style*="background-color:gray"], 
+.card-body {
+    background-color: var(--bg-secondary) !important;
+    background-image: linear-gradient(180deg, var(--bg-secondary) 0%, rgba(22, 24, 36, 0.8) 100%) !important;
+    color: var(--text-secondary) !important;
+    padding: 28px !important;
+    border-radius: 0 0 20px 20px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-title {
+    color: var(--text-primary) !important;
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 15px !important;
+    line-height: 1.4 !important;
+    min-height: 3.5rem;
+}
+
+/* Override inline colors for prices (style="color: blue") inside card bodies */
+.card-body p[style*="color: blue"],
+.card-body p[style*="color:blue"],
+.card-body p {
+    color: var(--color-primary) !important;
+    font-size: 1.4rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 20px !important;
+    display: flex;
+    align-items: center;
+}
+
+.card-body p b {
+    color: var(--color-secondary) !important;
+    background: rgba(255, 184, 0, 0.1);
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 184, 0, 0.2);
+}
+
+/* Card list styling */
+.card-body li {
+    list-style: none !important;
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.card-body li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   BUTTONS (Stunning gradients, shadows, and smooth micro-animations)
+   ========================================================================== */
+/* Main page level buttons */
+#btn, .btn-primary, .btn-secondary, input[type="submit"] {
+    background: var(--color-primary-grad) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 12px 28px !important;
+    font-family: var(--font-main) !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 15px rgba(255, 95, 56, 0.3) !important;
+    transition: var(--transition-bounce) !important;
+    display: inline-block;
+    text-decoration: none !important;
+    text-align: center;
+    cursor: pointer;
+}
+
+#btn:hover, .btn-primary:hover, input[type="submit"]:hover {
+    transform: translateY(-4px) scale(1.03) !important;
+    box-shadow: 0 10px 25px rgba(255, 95, 56, 0.5), var(--shadow-glow-intense) !important;
+    filter: brightness(1.1);
+}
+
+#btn:active, .btn-primary:active, input[type="submit"]:active {
+    transform: translateY(-1px) scale(0.98) !important;
+}
+
+/* Secondary Button overrides (e.g. More Details) */
+.btn-primary[href*="Recipes"], 
+.btn-primary[href*="Recipe"] {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: var(--text-primary) !important;
+    box-shadow: none !important;
+    margin-top: 8px;
+}
+
+.btn-primary[href*="Recipes"]:hover, 
+.btn-primary[href*="Recipe"]:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: var(--text-primary) !important;
+    color: #ffffff !important;
+    transform: translateY(-3px) !important;
+}
+
+/* ==========================================================================
+   FORMS & INPUT FIELDS (Glassmorphic input styling with active borders)
+   ========================================================================== */
+form {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 20px !important;
+    padding: 40px !important;
+    box-shadow: var(--shadow-soft) !important;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+label {
+    color: var(--text-secondary) !important;
+    font-family: var(--font-main) !important;
+    font-weight: 500 !important;
+    font-size: 1rem !important;
+    margin-bottom: 8px !important;
+    display: inline-block;
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="password"], 
+input[type="tel"], 
+textarea, 
+select {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--border-glass) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+    padding: 14px 18px !important;
+    width: 100% !important;
+    font-family: var(--font-main) !important;
+    font-size: 1rem !important;
+    transition: var(--transition-smooth) !important;
+    margin-bottom: 5px;
+}
+
+input[type="text"]:focus, 
+input[type="email"]:focus, 
+input[type="password"]:focus, 
+input[type="tel"]:focus, 
+textarea:focus, 
+select:focus {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border-color: var(--color-primary) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 4px rgba(255, 95, 56, 0.15) !important;
+}
+
+form .navbar-nav {
+    padding-top: 15px;
+}
+
+form input[type="submit"] {
+    width: 100% !important;
+    padding: 14px !important;
+    margin-top: 10px;
+}
+
+#CSLogo[href*="SignUp"],
+#CSLogo {
+    color: var(--color-primary) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: var(--transition-smooth) !important;
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+#CSLogo:hover {
+    color: var(--color-secondary) !important;
+    text-shadow: 0 0 10px rgba(255, 184, 0, 0.3);
+}
+
+/* ==========================================================================
+   ABOUT US SECTION AESTHETICS (Home and Contact pages)
+   ========================================================================== */
+.nutri {
+    background: rgba(255, 255, 255, 0.01) !important;
+    border: 1px solid rgba(255, 255, 255, 0.03) !important;
+    border-radius: 20px !important;
+    padding: 25px !important;
+    transition: var(--transition-smooth) !important;
+    margin-bottom: 25px !important;
+    align-items: center;
+}
+
+.nutri:hover {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: var(--border-glass) !important;
+}
+
+.nutriimg {
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-soft) !important;
+    transition: var(--transition-bounce) !important;
+    border: 1px solid var(--border-glass) !important;
+}
+
+.nutri:hover .nutriimg {
+    transform: scale(1.03) rotate(1deg);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 95, 56, 0.15);
+}
+
+.para {
+    font-size: 1.1rem !important;
+    line-height: 1.8 !important;
+    color: var(--text-secondary) !important;
+}
+
+.para b {
+    color: var(--color-primary) !important;
+    font-size: 1.15rem;
+}
+
+#he #btn {
+    margin-top: 30px;
+    padding: 15px 40px !important;
+    font-size: 1.1rem !important;
+}
+
+#PackIMG {
+    width: 7cm !important;
+    height: 7cm !important;
+    object-fit: cover !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-soft) !important;
+    transition: var(--transition-bounce) !important;
+}
+
+#PackIMG:hover {
+    transform: scale(1.03) rotate(0.5deg);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 95, 56, 0.15) !important;
+}
+
+/* ==========================================================================
+   CONTACT US SPECIFICS (Google Map & Social Links)
+   ========================================================================== */
+.col-sm-6 iframe {
+    border-radius: 16px !important;
+    border: 1px solid var(--border-glass) !important;
+    box-shadow: var(--shadow-soft) !important;
+    width: 100% !important;
+    height: 250px !important;
+    transition: var(--transition-smooth);
+}
+
+.col-sm-6 iframe:hover {
+    border-color: var(--color-primary);
+}
+
+.col-sm-6 i.fas, .col-sm-6 i.fab, .col-sm-6 i.far {
+    font-size: 1.1rem !important;
+    color: var(--text-secondary) !important;
+    transition: var(--transition-smooth);
+}
+
+.col-sm-6 i.fas:hover, .col-sm-6 i.fab:hover, .col-sm-6 i.far:hover {
+    color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   FOOTER REDESIGN
+   ========================================================================== */
+footer {
+    background-color: #050608 !important;
+    background-image: linear-gradient(180deg, #07080b 0%, #030405 100%) !important;
+    border-top: 1px solid var(--border-glass) !important;
+    padding: 40px 0 !important;
+    margin-top: auto !important;
+    color: var(--text-muted) !important;
+    font-family: var(--font-main) !important;
+}
+
+footer sub {
+    font-size: 0.9rem !important;
+    color: var(--text-muted);
+}
+
+footer a i {
+    color: var(--text-muted) !important;
+    font-size: 1.5rem !important;
+    transition: var(--transition-bounce) !important;
+    padding: 8px !important;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer a i:hover {
+    color: #ffffff !important;
+    background: var(--color-primary-grad) !important;
+    transform: translateY(-4px) scale(1.1) !important;
+    box-shadow: var(--shadow-glow);
+    border-color: transparent;
+}
